@@ -1,5 +1,7 @@
 # 🍞 Pão na Máquina
 
+![Lista de receitas do app Pão na Máquina (versão React Native na web), com busca, filtros e tamanhos](docs/screenshot.png)
+
 App de receitas para panificadora (máquina de pão), feito em **duas versões com o mesmo visual e as mesmas funções**:
 
 - `react-native/` — React Native com **Expo** e TypeScript;
@@ -39,7 +41,7 @@ flowchart LR
 
 ## Como rodar
 
-Pré-requisitos: Node 24+, Docker (para o Postgres) e, para o importador, o `pdftohtml` do pacote **poppler-utils** (`sudo apt install poppler-utils` ou `brew install poppler`).
+Pré-requisitos: Node 22.22+ (o CI roda no Node 22), Docker (para o Postgres) e, para o importador, o `pdftohtml` do pacote **poppler-utils** (`sudo apt install poppler-utils` ou `brew install poppler`).
 
 ### 1. Motor do assistente (compile primeiro — os apps usam a versão compilada)
 
@@ -167,4 +169,4 @@ npm run atualizar -- "Descreva a mudança"
 
 ## Testes e CI
 
-O GitHub Actions (`.github/workflows/ci.yml`) roda, a cada push: testes do motor, typecheck e testes do importador, lint + build + testes unitários e e2e do back-end (com um Postgres de serviço), lint + tipos + testes do app React Native e lint + testes + build do app Angular.
+O GitHub Actions (`.github/workflows/ci.yml`) roda, a cada push: testes do motor, typecheck e testes do importador, lint + build + testes unitários e e2e do back-end (com um Postgres de serviço), lint + tipos + testes do app React Native, lint + testes + build do app Angular e lint do motor e do importador.
